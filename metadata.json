@@ -1,0 +1,5 @@
+{
+  "name": "FarmEquip Connect",
+  "description": "A real-time, map-based application for renting farming equipment, connecting farmers with nearby equipment providers. This prototype showcases the farmer's booking journey.",
+  "requestFramePermissions": []
+}
