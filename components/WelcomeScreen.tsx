@@ -10,32 +10,43 @@ interface WelcomeScreenProps {
 export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onSelectRole }) => {
   return (
     <div 
-      className="relative flex flex-col items-center justify-center h-full p-4 text-center bg-cover bg-center"
-      style={{ backgroundImage: "url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1920&h=1080&fit=crop')" }}
+      className="relative flex flex-col items-center justify-center h-full text-center overflow-hidden"
     >
-      <div className="absolute inset-0 bg-black/50 z-0" />
-      <div className="relative z-10 text-white">
-        <h1 className="text-5xl font-bold mb-2">FarmEquip Connect</h1>
-        <p className="text-lg text-gray-200 mb-12">The easiest way to rent farming equipment.</p>
+      <video
+        autoPlay
+        loop
+        muted
+        className="absolute z-0 w-auto min-w-full min-h-full max-w-none"
+      >
+        <source
+          src="https://cdn.pixabay.com/video/2024/02/26/200843-914350116_large.mp4"
+          type="video/mp4"
+        />
+        Your browser does not support the video tag.
+      </video>
+      <div className="absolute inset-0 bg-black/60 z-10" />
+      <div className="relative z-20 text-white p-4">
+        <h1 className="text-6xl font-extrabold mb-3 leading-tight">FarmEquip Connect</h1>
+        <p className="text-xl text-gray-200 mb-12 max-w-2xl mx-auto">Your one-stop solution for renting and listing high-quality farming equipment.</p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-2xl">
-          <button
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-3xl">
+          <div
             onClick={() => onSelectRole('farmer')}
-            className="group p-8 bg-white/10 backdrop-blur-md rounded-xl shadow-lg hover:shadow-2xl hover:bg-white/20 hover:-translate-y-2 transition-all duration-300 border border-white/20"
+            className="group p-8 bg-white/10 backdrop-blur-lg rounded-2xl shadow-xl hover:shadow-2xl hover:bg-white/20 transform hover:-translate-y-2 transition-all duration-300 border border-white/20 cursor-pointer"
           >
-            <TractorIcon className="w-16 h-16 mx-auto text-white transition-colors" />
-            <h2 className="text-2xl font-semibold mt-4">I'm a Farmer</h2>
-            <p className="text-gray-200 mt-1">Find and book equipment near you.</p>
-          </button>
+            <TractorIcon className="w-20 h-20 mx-auto text-white transition-transform duration-300 group-hover:scale-110" />
+            <h2 className="text-3xl font-bold mt-5">I'm a Farmer</h2>
+            <p className="text-gray-200 mt-2">Find and book the best equipment in your area with just a few clicks.</p>
+          </div>
 
-          <button
+          <div
             onClick={() => onSelectRole('provider')}
-            className="group p-8 bg-white/10 backdrop-blur-md rounded-xl shadow-lg hover:shadow-2xl hover:bg-white/20 hover:-translate-y-2 transition-all duration-300 border border-white/20"
+            className="group p-8 bg-white/10 backdrop-blur-lg rounded-2xl shadow-xl hover:shadow-2xl hover:bg-white/20 transform hover:-translate-y-2 transition-all duration-300 border border-white/20 cursor-pointer"
           >
-            <HarvesterIcon className="w-16 h-16 mx-auto text-white transition-colors" />
-            <h2 className="text-2xl font-semibold mt-4">I'm a Provider</h2>
-            <p className="text-gray-200 mt-1">List your equipment and earn money.</p>
-          </button>
+            <HarvesterIcon className="w-20 h-20 mx-auto text-white transition-transform duration-300 group-hover:scale-110" />
+            <h2 className="text-3xl font-bold mt-5">I'm a Provider</h2>
+            <p className="text-gray-200 mt-2">List your equipment, connect with farmers, and maximize your earnings.</p>
+          </div>
         </div>
       </div>
     </div>

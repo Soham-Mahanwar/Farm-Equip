@@ -5,7 +5,10 @@ import { AddEquipmentModal } from './AddEquipmentModal';
 import { EditEquipmentModal } from './EditEquipmentModal';
 import { ViewBookingsModal } from './ViewBookingsModal';
 import { NotificationToast } from './NotificationToast';
+import { Header } from './Header';
 import { PlusIcon } from './icons/PlusIcon';
+import { ListIcon } from './icons/ListIcon';
+import { MapIcon } from './icons/MapIcon';
 import type { Equipment, Notification } from '../types';
 
 interface ProviderDashboardProps {
@@ -61,17 +64,11 @@ export const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ onLogout }
   };
 
   const handleRemoveEquipment = (equipmentId: string) => {
-    // Confirm with the user before permanently deleting the item.
     if (window.confirm("Are you sure you want to remove this equipment? This action cannot be undone.")) {
       const equipmentToRemove = providerEquipment.find(eq => eq.id === equipmentId);
-
-      // Update state by filtering out the equipment with the matching ID.
-      // This creates a new array, which correctly triggers a re-render in React.
       setProviderEquipment(prevEquipment =>
         prevEquipment.filter(eq => eq.id !== equipmentId)
       );
-
-      // Show a confirmation toast to give the user feedback.
       if (equipmentToRemove) {
         setNotificationResponse({
           id: Date.now(),
@@ -89,7 +86,7 @@ export const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ onLogout }
   };
 
   const handleAcceptBooking = (notificationId: number) => {
-    setNotification(null); // Dismiss original
+    setNotification(null);
     setNotificationResponse({
         id: Date.now(),
         title: "Booking Accepted",
@@ -100,7 +97,7 @@ export const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ onLogout }
   };
 
   const handleRejectBooking = (notificationId: number) => {
-    setNotification(null); // Dismiss original
+    setNotification(null);
     setNotificationResponse({
         id: Date.now(),
         title: "Booking Rejected",
@@ -111,47 +108,43 @@ export const ProviderDashboard: React.FC<ProviderDashboardProps> = ({ onLogout }
   };
 
   return (
-    <div className="flex flex-col h-full bg-gray-100">
-        <header className="flex-shrink-0 bg-white shadow-sm z-10 border-b">
-             <div className="flex items-center justify-between p-4 h-16 max-w-7xl mx-auto">
-                 <h1 className="text-xl font-bold text-emerald-800">FarmEquip Connect</h1>
-                 <button onClick={onLogout} className="text-sm font-medium text-gray-600 hover:text-emerald-600">Logout</button>
-            </div>
-        </header>
+    <div className="flex flex-col h-full bg-gray-50 font-sans">
+        <Header
+            title="Provider Dashboard"
+            onLogout={onLogout}
+        />
 
-      <div 
-        className="relative bg-cover bg-center text-white"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1615725227788-53a1645a2794?q=80&w=1920&h=1080&fit=crop')" }}
-      >
-        <div className="absolute inset-0 bg-[#3A5A40]/80" />
-        <div className="relative z-10 max-w-7xl mx-auto p-6 flex justify-between items-center">
-            <div>
-                <h2 className="text-3xl font-bold">Provider Dashboard</h2>
-                <p className="text-gray-200">Welcome, Returning User!</p>
+        <div className="bg-gradient-to-r from-emerald-600 to-green-500 text-white">
+            <div className="max-w-7xl mx-auto px-6 py-8 flex justify-between items-center">
+                <div>
+                    <h2 className="text-4xl font-extrabold">Your Equipment Hub</h2>
+                    <p className="text-green-100 mt-2 max-w-lg">Manage your listings, view bookings, and connect with farmers.</p>
+                </div>
+                <button
+                onClick={() => setIsAddModalOpen(true)}
+                className="flex-shrink-0 flex items-center gap-3 px-6 py-3 bg-white text-emerald-700 font-bold rounded-xl shadow-lg hover:bg-green-50 transform hover:scale-105 transition-all duration-300">
+                    <PlusIcon className="w-6 h-6"/>
+                    <span>Add New Equipment</span>
+                </button>
             </div>
-            <button 
-              onClick={() => setIsAddModalOpen(true)}
-              className="flex items-center gap-2 px-4 py-2 bg-amber-400 text-amber-900 font-bold rounded-lg hover:bg-amber-500 transition-colors shadow-lg">
-                <PlusIcon className="w-5 h-5"/>
-                <span>Add Equipment</span>
-            </button>
         </div>
-      </div>
 
       <main className="flex-grow p-6 overflow-y-auto">
         <div className="max-w-7xl mx-auto">
             <div className="flex justify-between items-center mb-6">
                 <h3 className="text-2xl font-bold text-gray-800">Your Equipment ({providerEquipment.length})</h3>
-                <div className="flex items-center gap-1 p-1 bg-gray-200 rounded-lg">
+                <div className="flex items-center gap-2 p-1.5 bg-gray-200 rounded-xl">
                     <button 
                         onClick={() => setViewMode('list')}
-                        className={`px-4 py-1.5 text-sm font-semibold rounded-md transition-colors ${viewMode === 'list' ? 'bg-white shadow-sm' : 'text-gray-600 hover:bg-gray-300/50'}`}>
-                        List
+                        className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${viewMode === 'list' ? 'bg-white shadow-md text-emerald-700' : 'text-gray-600 hover:bg-gray-300/50'}`}>
+                        <ListIcon className="w-5 h-5" />
+                        <span>List</span>
                     </button>
                     <button 
                         onClick={() => setViewMode('map')}
-                        className={`px-4 py-1.5 text-sm font-semibold rounded-md transition-colors ${viewMode === 'map' ? 'bg-white shadow-sm' : 'text-gray-600 hover:bg-gray-300/50'}`}>
-                        Map
+                        className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${viewMode === 'map' ? 'bg-white shadow-md text-emerald-700' : 'text-gray-600 hover:bg-gray-300/50'}`}>
+                        <MapIcon className="w-5 h-5" />
+                        <span>Map</span>
                     </button>
                 </div>
             </div>
